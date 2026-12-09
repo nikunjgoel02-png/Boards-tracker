@@ -1,0 +1,21 @@
+{
+  "name": "Boards 2027 Study Tracker",
+  "short_name": "Boards 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#101b32",
+  "description": "Class 12 Boards 2027 study tracker",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

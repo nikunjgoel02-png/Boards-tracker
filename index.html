@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b32">
+<meta name="description" content="Class 12 Boards 2027 study tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Boards 2027 Tracker</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182238;--muted:#69758b;--line:#e6eaf1;--navy:#101b32;--blue:#315eea;--green:#16845b;--amber:#b66a11;--red:#b83a4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+header{background:var(--navy);color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:11px;letter-spacing:1.6px;color:#b8c7e5;font-weight:700}
+header h1{font-size:24px;margin:5px 0 3px}header p{margin:0;color:#c5d0e4;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px;display:flex;flex-direction:column;gap:3px;align-items:center}nav button.active{color:var(--blue);font-weight:700}nav b{font-size:19px;line-height:20px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 3px 12px #1b2b4a08}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.big{font-size:29px;font-weight:800;letter-spacing:-1px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f7f8fc;border-radius:13px;padding:12px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:3px}
+h2{font-size:18px;margin:8px 0 12px}h3{font-size:14px;margin:0 0 9px}
+.progress{height:8px;background:#edf0f6;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.subjectline{margin:13px 0}.subjectline .row{font-size:13px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #dce2ed;background:white;border-radius:10px;padding:11px;font:inherit;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--blue)}button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px}
+button.secondary{background:#eef2ff;color:#2448c8;border:0;border-radius:9px;padding:8px 10px;font-weight:650}
+button.danger{background:#fff0f1;color:var(--red);border:0;border-radius:9px;padding:8px 10px}
+.item{border-top:1px solid var(--line);padding:11px 0}.item:first-child{border-top:0}.itemtitle{font-weight:650;font-size:13px}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#edf1f8;color:#526078}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+small{color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f3e1bd;border-radius:12px;padding:11px;font-size:12px;color:#79531d;margin-bottom:12px}
+#chapterList{max-height:56vh;overflow:auto}.chapter{padding:10px 0;border-bottom:1px solid var(--line)}.chapter .row{align-items:flex-start}.chapter select{width:auto;max-width:145px;padding:7px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR STUDY COMMAND CENTRE</div><h1>Boards 2027</h1><p>Class 12 • Track progress. Revise smart. Stay consistent.</p></header>
+<main>
+<section id="overview" class="panel active">
+ <div class="stats">
+  <div class="stat"><span>SYLLABUS COMPLETED</span><strong id="overall">0%</strong><small id="chapterCount">0 / 50 chapters</small></div>
+  <div class="stat"><span>STUDY TIME LOGGED</span><strong id="hours">0h</strong><small>Across all sessions</small></div>
+  <div class="stat"><span>REVISIONS LOGGED</span><strong id="revisions">0</strong><small>Revision sessions</small></div>
+  <div class="stat"><span>AVERAGE TEST SCORE</span><strong id="average">—</strong><small>Across recorded tests</small></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Subject progress</h2><div id="subjectProgress"></div></div>
+ <div class="card"><div class="row"><h3>Quick actions</h3><span class="tag">Daily workflow</span></div><div class="two"><button class="secondary" onclick="go('log')">＋ Log study</button><button class="secondary" onclick="go('revision')">↻ Record revision</button></div></div>
+ <div class="notice">Your data is saved on this device in this browser. Use <b>Export backup</b> regularly, especially before changing phones or browsers.</div>
+</section>
+<section id="syllabus" class="panel">
+ <div class="card"><div class="row"><h2>Syllabus tracker</h2><span class="tag">2026–27</span></div>
+ <label>Choose subject</label><select id="subjectSelect" onchange="renderChapters()"></select>
+ <div id="chapterList"></div></div>
+</section>
+<section id="log" class="panel">
+ <div class="card"><h2>Daily study log</h2>
+ <label>Subject</label><select id="logSubject"></select>
+ <label>What did you study?</label><input id="logTask" placeholder="e.g. Gauss law numericals">
+ <div class="two"><div><label>Duration (minutes)</label><input id="logMinutes" type="number" min="1" placeholder="90"></div><div><label>Date</label><input id="logDate" type="date"></div></div>
+ <button class="primary" onclick="addLog()">Save study session</button></div>
+ <div class="card"><h3>Recent sessions</h3><div id="logList"></div></div>
+</section>
+<section id="revision" class="panel">
+ <div class="card"><h2>Revision tracker</h2><label>Subject</label><select id="revSubject"></select>
+ <label>Chapter / topic</label><input id="revTopic" placeholder="Chapter or topic name">
+ <label>Revision date</label><input id="revDate" type="date">
+ <button class="primary" onclick="addRevision()">Save revision</button></div>
+ <div class="card"><h3>Revision history</h3><div id="revisionList"></div></div>
+</section>
+<section id="tests" class="panel">
+ <div class="card"><h2>Test performance</h2><label>Subject</label><select id="testSubject"></select>
+ <label>Test name</label><input id="testName" placeholder="e.g. Electrostatics chapter test">
+ <div class="two"><div><label>Marks scored</label><input id="scored" type="number" min="0" step="0.5"></div><div><label>Maximum marks</label><input id="maximum" type="number" min="1" step="0.5"></div></div>
+ <label>Test date</label><input id="testDate" type="date"><button class="primary" onclick="addTest()">Save test result</button></div>
+ <div class="card"><h3>Test history</h3><div id="testList"></div></div>
+</section>
+<section id="settings" class="panel">
+ <div class="card"><h2>Backup & settings</h2><p class="muted">Export a backup file to keep your progress safe. Import it on this device to restore your data.</p>
+ <button class="primary" onclick="exportData()">Export backup</button>
+ <label>Restore from backup</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)">
+ <button class="danger" style="margin-top:15px" onclick="resetData()">Reset all tracker data</button></div>
+ <div class="card"><h3>Install on your home screen</h3><p class="muted">After this app is hosted on a secure website, open its link in Chrome → tap ⋮ → <b>Install app</b> or <b>Add to Home screen</b>. Then launch it from the new icon.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="overview" onclick="go('overview')"><b>⌂</b>Home</button>
+<button data-tab="syllabus" onclick="go('syllabus')"><b>☷</b>Syllabus</button>
+<button data-tab="log" onclick="go('log')"><b>＋</b>Daily log</button>
+<button data-tab="revision" onclick="go('revision')"><b>↻</b>Revision</button>
+<button data-tab="tests" onclick="go('tests')"><b>▤</b>Tests</button>
+<button data-tab="settings" onclick="go('settings')"><b>⚙</b>More</button>
+</nav>
+<script>
+const syllabus={
+"Physics":["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"],
+"Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","The d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"],
+"Mathematics":["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"],
+"English Core":["Flamingo – Prose and Poetry","Vistas – Supplementary Reader","Reading Comprehension","Notice / Invitation / Reply","Letter Writing","Article / Report Writing"],
+"Physical Education":["Management of Sporting Events","Children and Women in Sports","Yoga","Physical Education and Sports for CWSN","Sports and Nutrition","Test and Measurement","Physiology and Injuries","Biomechanics and Sports","Psychology and Sports","Training in Sports"]
+};
+const subjects=Object.keys(syllabus), statuses=["Not Started","In Progress","Completed","Needs Revision"];
+let data=JSON.parse(localStorage.getItem("boards27")||"null")||{chapters:{},logs:[],revisions:[],tests:[]};
+const today=()=>new Date().toISOString().slice(0,10);
+["logDate","revDate","testDate"].forEach(id=>document.getElementById(id).value=today());
+function save(){localStorage.setItem("boards27",JSON.stringify(data));renderAll()}
+function go(tab){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="syllabus")renderChapters()}
+function initSelects(){["subjectSelect","logSubject","revSubject","testSubject"].forEach(id=>{let s=document.getElementById(id);s.innerHTML=subjects.map(x=>`<option>${x}</option>`).join("")})}
+function getChapter(s,c){return data.chapters[s+"|"+c]||{status:"Not Started",progress:0,confidence:3}}
+function renderChapters(){let s=document.getElementById("subjectSelect").value;document.getElementById("chapterList").innerHTML=syllabus[s].map(c=>{let d=getChapter(s,c);return `<div class="chapter"><div class="row"><div class="itemtitle">${c}</div><select onchange="setStatus('${esc(s)}','${esc(c)}',this.value)">${statuses.map(v=>`<option ${d.status===v?"selected":""}>${v}</option>`).join("")}</select></div><label>Completion: <b>${d.progress}%</b></label><input type="range" min="0" max="100" step="5" value="${d.progress}" oninput="this.previousElementSibling.innerHTML='Completion: <b>'+this.value+'%</b>'" onchange="setProgress('${esc(s)}','${esc(c)}',this.value)"><label>Confidence: ${d.confidence}/5</label><input type="range" min="1" max="5" value="${d.confidence}" onchange="setConfidence('${esc(s)}','${esc(c)}',this.value)"></div>`}).join("")}
+function esc(x){return x.replaceAll("'","\\'")}
+function setStatus(s,c,v){let d=getChapter(s,c);d.status=v;if(v==="Completed")d.progress=100;if(v==="Not Started")d.progress=0;data.chapters[s+"|"+c]=d;save();renderChapters()}
+function setProgress(s,c,v){let d=getChapter(s,c);d.progress=+v;if(+v===100)d.status="Completed";else if(+v>0&&d.status==="Not Started")d.status="In Progress";data.chapters[s+"|"+c]=d;save()}
+function setConfidence(s,c,v){let d=getChapter(s,c);d.confidence=+v;data.chapters[s+"|"+c]=d;save()}
+function addLog(){let subject=logSubject.value,task=logTask.value.trim(),minutes=+logMinutes.value;if(!task||minutes<1)return alert("Enter a study task and a valid duration.");data.logs.unshift({subject,task,minutes,date:logDate.value||today()});logTask.value="";logMinutes.value="";save()}
+function addRevision(){let subject=revSubject.value,topic=revTopic.value.trim();if(!topic)return alert("Enter a chapter or topic.");data.revisions.unshift({subject,topic,date:revDate.value||today()});revTopic.value="";save()}
+function addTest(){let subject=testSubject.value,name=testName.value.trim(),scored=+document.getElementById("scored").value,max=+document.getElementById("maximum").value;if(!name||max<=0||scored<0||scored>max)return alert("Enter a test name and valid marks.");data.tests.unshift({subject,name,scored,max,date:testDate.value||today()});testName.value="";document.getElementById("scored").value="";document.getElementById("maximum").value="";save()}
+function listHtml(items,fn){return items.length?items.slice(0,30).map((x,i)=>`<div class="item"><div class="row"><div><div class="itemtitle">${fn(x)}</div><small>${x.date||""}</small></div><button class="danger" onclick="removeItem('${fn.name}',${i})">×</button></div></div>`).join(""):'<div class="empty">Nothing recorded yet.</div>'}
+function removeItem(kind,i){if(!confirm("Delete this entry?"))return;data[kind].splice(i,1);save()}
+function renderAll(){
+let all=Object.values(syllabus).flat(),done=all.filter((c)=>subjects.some(s=>getChapter(s,c).status==="Completed"&&syllabus[s].includes(c))).length;
+let pct=Math.round(all.reduce((a,c)=>a+subjects.reduce((b,s)=>b+(syllabus[s].includes(c)?getChapter(s,c).progress:0),0),0)/all.length);
+document.getElementById("overall").textContent=pct+"%";document.getElementById("chapterCount").textContent=done+" / "+all.length+" completed";
+document.getElementById("hours").textContent=(data.logs.reduce((a,x)=>a+x.minutes,0)/60).toFixed(1)+"h";document.getElementById("revisions").textContent=data.revisions.length;
+let avg=data.tests.length?Math.round(data.tests.reduce((a,x)=>a+x.scored/x.max*100,0)/data.tests.length)+"%":"—";document.getElementById("average").textContent=avg;
+document.getElementById("subjectProgress").innerHTML=subjects.map(s=>{let n=syllabus[s].reduce((a,c)=>a+getChapter(s,c).progress,0),p=Math.round(n/syllabus[s].length);return `<div class="subjectline"><div class="row"><b>${s}</b><span>${p}%</span></div><div class="progress"><i style="width:${p}%"></i></div></div>`}).join("");
+document.getElementById("logList").innerHTML=listHtml(data.logs,x=>`${x.subject} · ${x.task} <span class="tag">${x.minutes} min</span>`);
+document.getElementById("revisionList").innerHTML=listHtml(data.revisions,x=>`${x.subject} · ${x.topic}`);
+document.getElementById("testList").innerHTML=listHtml(data.tests,x=>`${x.subject} · ${x.name} <span class="tag">${x.scored}/${x.max} · ${Math.round(x.scored/x.max*100)}%</span>`);
+}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Boards_2027_Backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.chapters||!d.logs||!d.revisions||!d.tests)throw 0;data=d;save();alert("Backup restored.")}catch{alert("That backup file is not valid.")}};r.readAsText(f)}
+function resetData(){if(confirm("This permanently clears all tracker data on this device. Export a backup first if needed. Continue?")){data={chapters:{},logs:[],revisions:[],tests:[]};save()}}
+initSelects();renderAll();renderChapters();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
